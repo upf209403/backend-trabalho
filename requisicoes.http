@@ -1,0 +1,36 @@
+# Extensão REST Client do VS Code: clique em Send Request acima de cada bloco.
+# Cadastre, liste e copie id (UUID público) para a variável abaixo.
+@base = http://localhost:3000
+@id = COLE_O_UUID_DA_LISTAGEM
+
+### Cadastrar
+POST {{base}}/criar-candidato
+Content-Type: application/json
+
+{
+  "nome": "Ana Silva",
+  "partido": "Partido Exemplo",
+  "numero": 12345,
+  "tipoCandidato": "VEREADOR"
+}
+
+### Listar para obter o id
+GET {{base}}/
+
+### Buscar pelo UUID
+GET {{base}}/buscar-por-id/{{id}}
+
+### Atualizar (id no corpo)
+PUT {{base}}/atualizar-candidato
+Content-Type: application/json
+
+{
+  "id": "{{id}}",
+  "nome": "Ana Silva atualizada",
+  "partido": "Partido Exemplo",
+  "numero": 12345,
+  "tipoCandidato": "VEREADOR"
+}
+
+### Excluir
+DELETE {{base}}/excluirCandidato/{{id}}
